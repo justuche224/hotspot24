@@ -59,7 +59,7 @@ const fetchFoodItems = async (branchId: string): Promise<FoodItem[]> => {
 export default function BranchMenu({ branch }: BranchMenuProps) {
   const { items } = useCartStore();
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<string>("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
   const {
     data: categories = [],
@@ -82,12 +82,7 @@ export default function BranchMenu({ branch }: BranchMenuProps) {
   const isLoading = categoriesLoading || foodItemsLoading;
   const error = categoriesError || foodItemsError;
 
-  // Set first category as selected if available and none is currently selected
-  useEffect(() => {
-    if (categories.length > 0 && selectedCategory === "") {
-      setSelectedCategory(categories[0].id);
-    }
-  }, [categories, selectedCategory]);
+  // Keep "all" as default - no need to change to first category
 
   // Handle errors
   useEffect(() => {
@@ -97,16 +92,14 @@ export default function BranchMenu({ branch }: BranchMenuProps) {
     }
   }, [error]);
 
-  const menuItems =
-    categories.length > 0
-      ? categories.map((category, index) => ({
-          id: category.id,
-          name: category.name,
-          isActive:
-            selectedCategory === category.id ||
-            (selectedCategory === "" && index === 0),
-        }))
-      : [];
+  const menuItems = [
+    { id: "all", name: "All", isActive: selectedCategory === "all" },
+    ...categories.map((category) => ({
+      id: category.id,
+      name: category.name,
+      isActive: selectedCategory === category.id,
+    })),
+  ];
 
   const activeCategory = menuItems.find((item) => item.isActive);
   const branchCartItems = items.filter(
@@ -123,7 +116,7 @@ export default function BranchMenu({ branch }: BranchMenuProps) {
       .toLowerCase()
       .includes(searchQuery.toLowerCase());
     const matchesCategory =
-      !selectedCategory || item.categoryId === selectedCategory;
+      selectedCategory === "all" || item.categoryId === selectedCategory;
     return matchesSearch && matchesCategory;
   });
 
@@ -194,7 +187,7 @@ export default function BranchMenu({ branch }: BranchMenuProps) {
             <button
               key={item.id}
               onClick={() => {
-                setSelectedCategory(String(item.id));
+                setSelectedCategory(item.id);
               }}
               className={`px-6 py-3 rounded-xl whitespace-nowrap transition-all duration-300 shadow-md hover:shadow-lg ${
                 item.isActive
