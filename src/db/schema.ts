@@ -57,7 +57,7 @@ export const categories = pgTable(
     updatedAt: timestamp("updated_at").defaultNow().notNull(),
   },
   (table) => [
-    uniqueIndex("category_slug_unique").on(table.slug),
+    uniqueIndex("category_slug_branch_unique").on(table.slug, table.branchId),
     index("category_name_index").on(table.name),
     index("category_branch_id_index").on(table.branchId),
   ]

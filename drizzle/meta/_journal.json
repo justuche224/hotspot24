@@ -8,6 +8,13 @@
       "when": 1758933733320,
       "tag": "0000_equal_zaran",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1760119242194,
+      "tag": "0001_lumpy_zaladane",
+      "breakpoints": true
     }
   ]
 }
