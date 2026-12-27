@@ -13,6 +13,8 @@ export const auth = betterAuth({
         additionalFields: {
           role: {
             type: "string",
+            // Never accept role from signup or profile requests
+            input: false,
           },
         },
       },
